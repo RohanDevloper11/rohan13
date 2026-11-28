@@ -1,0 +1,373 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-handwritten: "Dancing Script", Georgia, cursive;
+    --font-rounded: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-ui: "Nunito", "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif;
+    --cream-bg: #fff8f3;
+    --cream-card: #fffdf9;
+    --blush-soft: #ffe6ef;
+    --blush-mid: #ffbfd5;
+    --blush-deep: #f283a8;
+    --lavender-soft: #efe6ff;
+    --ink-heading: #5a3946;
+    --ink-body: #6d4f5b;
+    --ink-muted: #9e7786;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background-color: var(--cream-bg);
+    color: var(--ink-body);
+    font-family: var(--font-rounded);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+}
+
+.font-handwritten {
+  font-family: var(--font-handwritten);
+}
+
+.font-rounded {
+  font-family: var(--font-rounded);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+/* =========================================================
+   SOFT NEUMORPHIC PASTEL SURFACES
+   ========================================================= */
+
+.pastel-main-card {
+  background: linear-gradient(180deg, #fffefb 0%, #fffaf6 100%);
+  border: 1.5px solid rgba(255, 210, 226, 0.8);
+  box-shadow:
+    0 24px 54px -14px rgba(220, 146, 174, 0.25),
+    0 8px 22px -6px rgba(212, 168, 216, 0.16),
+    0 0 40px rgba(255, 198, 218, 0.3),
+    inset 0 2px 6px rgba(255, 255, 255, 0.96),
+    inset 0 -3px 8px rgba(246, 212, 224, 0.24);
+}
+
+.pastel-pink-panel {
+  background: linear-gradient(165deg, #ffeaf2 0%, #ffdbe9 55%, #fce1f3 100%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 4px 14px rgba(226, 146, 176, 0.2),
+    inset 0 -3px 10px rgba(255, 255, 255, 0.8),
+    0 6px 18px rgba(242, 168, 196, 0.14);
+}
+
+.pastel-letter-inner {
+  background: linear-gradient(180deg, #fff9fb 0%, #fff5f8 100%);
+  border: 1px solid rgba(248, 206, 222, 0.78);
+  box-shadow:
+    inset 0 3px 10px rgba(232, 166, 190, 0.14),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.86);
+}
+
+.pastel-note-card {
+  box-shadow:
+    0 12px 26px -10px rgba(212, 148, 178, 0.24),
+    0 3px 8px rgba(224, 176, 198, 0.12),
+    inset 0 2px 5px rgba(255, 255, 255, 0.92);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.pastel-note-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 32px -10px rgba(220, 140, 176, 0.3),
+    0 4px 10px rgba(224, 176, 198, 0.16),
+    inset 0 2px 5px rgba(255, 255, 255, 0.95);
+}
+
+.pastel-note-card-opened {
+  box-shadow:
+    0 14px 30px -10px rgba(236, 142, 178, 0.28),
+    0 0 22px rgba(255, 194, 218, 0.32),
+    inset 0 2px 8px rgba(255, 220, 234, 0.45);
+}
+
+.pastel-primary-btn {
+  font-family: var(--font-ui);
+  background: linear-gradient(135deg, #ffa8c4 0%, #f586ac 52%, #ec7aa4 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.54);
+  box-shadow:
+    0 12px 26px -6px rgba(236, 122, 164, 0.46),
+    0 4px 10px -2px rgba(236, 122, 164, 0.24),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 5px rgba(206, 86, 132, 0.22);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
+}
+
+.pastel-primary-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+  box-shadow:
+    0 16px 30px -6px rgba(236, 122, 164, 0.54),
+    0 6px 14px -2px rgba(236, 122, 164, 0.28),
+    inset 0 2px 4px rgba(255, 255, 255, 0.58);
+}
+
+.pastel-primary-btn:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow:
+    0 6px 14px -4px rgba(236, 122, 164, 0.38),
+    inset 0 2px 6px rgba(196, 82, 126, 0.25);
+}
+
+.pastel-secondary-btn {
+  font-family: var(--font-ui);
+  background: linear-gradient(180deg, #fffdf9 0%, #fff4f8 100%);
+  color: #8b5b6d;
+  border: 1.5px solid rgba(242, 192, 212, 0.86);
+  box-shadow:
+    0 8px 18px -8px rgba(214, 150, 178, 0.26),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.pastel-secondary-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(238, 164, 194, 0.96);
+}
+
+.pastel-secondary-btn:active {
+  transform: scale(0.97);
+}
+
+/* =========================================================
+   SEAMLESS GIF-LIKE COZY ANIMATIONS (BUNNY, EARS, GLOW, FLOWERS)
+   ========================================================= */
+
+@keyframes bunnyBlink {
+  0%, 42%, 46%, 90%, 94%, 100% {
+    transform: scaleY(1);
+  }
+  44%, 92% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes bunnyEarLeft {
+  0%, 100% {
+    transform: rotate(-7deg);
+  }
+  35% {
+    transform: rotate(-12deg);
+  }
+  65% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes bunnyEarRight {
+  0%, 100% {
+    transform: rotate(7deg);
+  }
+  30% {
+    transform: rotate(5deg);
+  }
+  68% {
+    transform: rotate(13deg);
+  }
+}
+
+@keyframes bunnyWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-16deg);
+  }
+  40% {
+    transform: rotate(10deg);
+  }
+  60% {
+    transform: rotate(-15deg);
+  }
+  80% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes bunnyWaveExcited {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  25% {
+    transform: rotate(-28deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+  75% {
+    transform: rotate(-26deg);
+  }
+}
+
+@keyframes bunnyBreathe {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-2.6px) scaleY(1.016);
+  }
+}
+
+@keyframes bunnyGlowPulse {
+  0%, 100% {
+    opacity: 0.52;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes flowerSway {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes heartFloatGentle {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.06);
+  }
+}
+
+@keyframes pastelBlobDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -16px, 0) scale(1.05);
+  }
+}
+
+@keyframes pastelBlobDriftAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-16px, 14px, 0) scale(1.04);
+  }
+}
+
+@keyframes softSparkleTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.15) rotate(14deg);
+  }
+}
+
+.animate-bunny-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bunnyBlink 4.4s ease-in-out infinite;
+}
+
+.animate-ear-left {
+  transform-box: fill-box;
+  transform-origin: 55% 92%;
+  animation: bunnyEarLeft 4.8s ease-in-out infinite;
+}
+
+.animate-ear-right {
+  transform-box: fill-box;
+  transform-origin: 45% 92%;
+  animation: bunnyEarRight 5.2s ease-in-out infinite;
+}
+
+.animate-bunny-wave {
+  transform-box: fill-box;
+  transform-origin: 25% 78%;
+  animation: bunnyWave 2.7s ease-in-out infinite;
+}
+
+.animate-bunny-wave-excited {
+  transform-box: fill-box;
+  transform-origin: 25% 78%;
+  animation: bunnyWaveExcited 0.42s ease-in-out infinite;
+}
+
+.animate-bunny-breathe {
+  animation: bunnyBreathe 3.5s ease-in-out infinite;
+}
+
+.animate-bunny-glow {
+  animation: bunnyGlowPulse 3.6s ease-in-out infinite;
+}
+
+.animate-flower-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flowerSway 4.1s ease-in-out infinite;
+}
+
+.animate-heart-gentle {
+  animation: heartFloatGentle 3.3s ease-in-out infinite;
+}
+
+.animate-blob-drift {
+  animation: pastelBlobDrift 15s ease-in-out infinite;
+}
+
+.animate-blob-drift-alt {
+  animation: pastelBlobDriftAlt 18s ease-in-out infinite;
+}
+
+.animate-soft-sparkle {
+  animation: softSparkleTwinkle 2.8s ease-in-out infinite;
+}
+
+.note-flip-perspective {
+  perspective: 1000px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bunny-blink,
+  .animate-ear-left,
+  .animate-ear-right,
+  .animate-bunny-wave,
+  .animate-bunny-wave-excited,
+  .animate-bunny-breathe,
+  .animate-bunny-glow,
+  .animate-flower-sway,
+  .animate-heart-gentle,
+  .animate-blob-drift,
+  .animate-blob-drift-alt,
+  .animate-soft-sparkle {
+    animation: none !important;
+  }
+}

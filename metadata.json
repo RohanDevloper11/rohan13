@@ -1,0 +1,6 @@
+{
+  "name": "For My Sweetest Bubuu",
+  "description": "An interactive romantic surprise made with love for Vanshika, featuring a 3D draggable gift box, moonlit dream garden, and heartfelt letter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
