@@ -107,10 +107,10 @@ export function Page5KissForBubuu({ onReplay, particlesRef }: Page5KissForBubuuP
               : undefined,
           }}
         >
-          {/* Soft pink-lavender dreamy halo behind the video frame */}
+          {/* Soft pink-lavender dreamy halo behind the video frame (pure radial gradient for smooth mobile playback) */}
           <div
             aria-hidden="true"
-            className="animate-bunny-glow pointer-events-none absolute h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(255,164,202,0.55)_0%,rgba(255,212,232,0.34)_52%,transparent_76%)] blur-2xl"
+            className="animate-bunny-glow pointer-events-none absolute h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(255,164,202,0.48)_0%,rgba(255,212,232,0.24)_48%,transparent_72%)]"
           />
 
           {/* Tiny floating pastel hearts & sparkles around the edges of the video */}

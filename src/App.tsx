@@ -17,56 +17,12 @@ type PageStep = 1 | 2 | 3 | 4 | 5;
 export default function App() {
   const [page, setPage] = useState<PageStep>(1);
   const [replayCount, setReplayCount] = useState(0);
-  const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const particlesRef = useRef<PastelParticlesHandle | null>(null);
 
   // Smoothly scroll back to top whenever moving to a new page on mobile
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [page]);
-
-  // Subtle parallax movement responding to mouse movement or phone tilt
-  useEffect(() => {
-    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    if (mq?.matches) return;
-
-    let targetX = 0;
-    let targetY = 0;
-    let curX = 0;
-    let curY = 0;
-    let rafId = 0;
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      targetX = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
-      targetY = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
-    };
-
-    const handleOrientation = (e: DeviceOrientationEvent) => {
-      if (typeof e.gamma !== 'number' || typeof e.beta !== 'number') return;
-      targetX = Math.max(-1, Math.min(1, e.gamma / 34));
-      targetY = Math.max(-1, Math.min(1, (e.beta - 45) / 38));
-    };
-
-    const tick = () => {
-      curX += (targetX - curX) * 0.06;
-      curY += (targetY - curY) * 0.06;
-      if (Math.abs(curX - targetX) > 0.002 || Math.abs(curY - targetY) > 0.002) {
-        setParallax({ x: curX, y: curY });
-      }
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    window.addEventListener('deviceorientation', handleOrientation, { passive: true });
-    rafId = window.requestAnimationFrame(tick);
-
-    return () => {
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('deviceorientation', handleOrientation);
-      window.cancelAnimationFrame(rafId);
-    };
-  }, []);
 
   const handleReplay = () => {
     setReplayCount((c) => c + 1);
@@ -78,11 +34,11 @@ export default function App() {
       {/* Continuous romantic background song starting at 0:38 and looping */}
       <BackgroundMusic />
 
-      {/* Layer 0: Calm warm cream pastel blurred shapes & corner flowers */}
+      {/* Layer 0: Calm warm cream pastel soft gradients & corner flowers */}
       <PastelBackground />
 
       {/* Layer 1: Mobile-optimized animated love particles (strictly behind cards & text) */}
-      <PastelParticlesCanvas ref={particlesRef} parallax={parallax} />
+      <PastelParticlesCanvas ref={particlesRef} />
 
       {/* Layer 10: Main handmade love-letter card stage */}
       <main className="relative z-10 flex w-full max-w-[600px] flex-col items-center">

@@ -42,11 +42,11 @@ export function NoteCard({ note, isOpen, onToggle, index }: NoteCardProps) {
           isOpen ? 'pastel-note-card-opened' : ''
         }`}
       >
-        {/* Subtle blush corner glow when opened */}
+        {/* Subtle blush corner glow when opened (pure radial gradient for 60fps mobile) */}
         {isOpen && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-6 -right-6 h-20 w-20 rounded-full bg-[#FFBCD4]/40 blur-xl"
+            className="pointer-events-none absolute -top-8 -right-8 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(255,188,212,0.42)_0%,transparent_70%)]"
           />
         )}
 

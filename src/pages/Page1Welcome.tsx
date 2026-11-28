@@ -80,7 +80,7 @@ export function Page1Welcome({ onContinue, particlesRef }: Page1WelcomeProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#FFF1F6]/62 px-4 py-6 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#FFF1F6]/88 px-4 py-6"
           >
             <motion.div
               key="welcome-popup-card"
@@ -92,10 +92,10 @@ export function Page1Welcome({ onContinue, particlesRef }: Page1WelcomeProps) {
             >
               {/* Soft pink rounded panel featuring the uploaded Cute Adorable Please GIF */}
               <div className="pastel-pink-panel relative flex min-h-[214px] w-full items-center justify-center overflow-hidden rounded-[26px] px-4 py-3 sm:min-h-[236px]">
-                {/* Soft pink glow pulsing behind the GIF */}
+                {/* Soft pink glow pulsing behind the GIF (pure radial gradient for 60fps mobile) */}
                 <div
                   aria-hidden="true"
-                  className="animate-bunny-glow pointer-events-none absolute h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.85)_0%,rgba(255,176,208,0.52)_52%,transparent_76%)] blur-xl"
+                  className="animate-bunny-glow pointer-events-none absolute h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.85)_0%,rgba(255,176,208,0.48)_46%,transparent_72%)]"
                 />
 
                 {/* Tiny floating hearts & sparkles around the popup GIF */}
@@ -126,7 +126,7 @@ export function Page1Welcome({ onContinue, particlesRef }: Page1WelcomeProps) {
                 </svg>
                 <span
                   aria-hidden="true"
-                  className="animate-soft-sparkle pointer-events-none absolute bottom-10 left-8 h-2.5 w-2.5 rounded-full bg-white/90 blur-[1px]"
+                  className="animate-soft-sparkle pointer-events-none absolute bottom-10 left-8 h-2.5 w-2.5 rounded-full bg-white/90"
                 />
 
                 {popupGifFailed ? (
@@ -140,7 +140,7 @@ export function Page1Welcome({ onContinue, particlesRef }: Page1WelcomeProps) {
                     initial={{ opacity: 0, scale: 0.92 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.45, delay: 0.08 }}
-                    className="relative z-10 h-auto max-h-[195px] w-auto max-w-full rounded-[20px] object-contain drop-shadow-[0_10px_20px_rgba(216,136,166,0.22)] sm:max-h-[216px]"
+                    className="relative z-10 h-auto max-h-[195px] w-auto max-w-full rounded-[20px] object-contain sm:max-h-[216px]"
                   />
                 )}
               </div>
@@ -205,24 +205,24 @@ export function Page1Welcome({ onContinue, particlesRef }: Page1WelcomeProps) {
               : { scale: 1, opacity: 1, y: 0 }
         }
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className={showPopup ? 'pointer-events-none select-none blur-[4px]' : ''}
+        className={showPopup ? 'pointer-events-none select-none' : ''}
       >
         <LetterCard className="text-center">
-          {/* Softly blurred pastel pink backdrop & glowing frame for the surprise GIF */}
+          {/* Soft pastel pink backdrop & glowing frame for the surprise GIF */}
           <div
             ref={gifPanelRef}
             className="pastel-pink-panel relative flex min-h-[250px] w-full items-center justify-center overflow-hidden rounded-[26px] p-4 sm:min-h-[280px] sm:p-5"
           >
-            {/* Softly blurred dreamy pink-lavender background wash */}
+            {/* Dreamy pink-lavender background wash */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,222,236,0.75)_0%,rgba(244,218,248,0.45)_55%,rgba(255,235,244,0.3)_100%)] backdrop-blur-md"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,222,236,0.75)_0%,rgba(244,218,248,0.45)_55%,rgba(255,235,244,0.3)_100%)]"
             />
 
-            {/* Soft pink glow pulsing behind the GIF */}
+            {/* Soft pink glow pulsing behind the GIF (pure radial gradient) */}
             <div
               aria-hidden="true"
-              className="animate-bunny-glow pointer-events-none absolute h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(255,156,196,0.58)_0%,rgba(255,200,224,0.34)_52%,transparent_75%)] blur-2xl"
+              className="animate-bunny-glow pointer-events-none absolute h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(255,156,196,0.52)_0%,rgba(255,200,224,0.26)_48%,transparent_72%)]"
             />
 
             {/* Delicate glowing particles, tiny floating hearts & sparkles around the GIF */}

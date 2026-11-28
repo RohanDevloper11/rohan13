@@ -59,6 +59,15 @@
     inset 0 -3px 8px rgba(246, 212, 224, 0.24);
 }
 
+@media (max-width: 639px) {
+  .pastel-main-card {
+    box-shadow:
+      0 14px 32px -10px rgba(220, 146, 174, 0.24),
+      0 0 20px rgba(255, 198, 218, 0.22),
+      inset 0 2px 5px rgba(255, 255, 255, 0.94);
+  }
+}
+
 .pastel-pink-panel {
   background: linear-gradient(165deg, #ffeaf2 0%, #ffdbe9 55%, #fce1f3 100%);
   border: 1px solid rgba(255, 255, 255, 0.78);

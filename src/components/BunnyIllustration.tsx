@@ -29,7 +29,7 @@ export function BunnyIllustration({
       {/* Soft pink glow pulsing gently behind the bunny */}
       <div
         aria-hidden="true"
-        className="animate-bunny-glow pointer-events-none absolute h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.82)_0%,rgba(255,182,212,0.52)_52%,transparent_76%)] blur-xl"
+        className="animate-bunny-glow pointer-events-none absolute h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.82)_0%,rgba(255,182,212,0.48)_46%,transparent_72%)]"
       />
 
       {/* Extra floating hearts upward when she opens the invitation cover */}
@@ -140,7 +140,7 @@ export function BunnyIllustration({
 
       <svg
         viewBox="0 0 240 200"
-        className="relative h-auto w-full max-w-[235px] overflow-visible drop-shadow-[0_10px_18px_rgba(216,144,172,0.16)]"
+        className="relative h-auto w-full max-w-[235px] overflow-visible"
         fill="none"
         role="img"
         aria-label={
@@ -683,7 +683,7 @@ export function PeekingBunny({ isBlushing, isWaving }: PeekingBunnyProps) {
         )}
       </AnimatePresence>
 
-      <svg viewBox="0 0 116 84" className="h-[68px] w-[96px] overflow-visible drop-shadow-[0_4px_10px_rgba(216,144,172,0.18)]" fill="none">
+      <svg viewBox="0 0 116 84" className="h-[68px] w-[96px] overflow-visible" fill="none">
         <defs>
           <radialGradient id="peekCheekGrad" cx="50%" cy="50%" r="50%">
             <stop

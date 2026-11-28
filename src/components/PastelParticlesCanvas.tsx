@@ -6,10 +6,6 @@ export interface PastelParticlesHandle {
   emitFinalShower: (intense?: boolean) => void;
 }
 
-interface PastelParticlesCanvasProps {
-  parallax: { x: number; y: number };
-}
-
 type ParticleKind =
   | 'pinkHeart'
   | 'lavenderHeart'
@@ -60,6 +56,7 @@ const PINK_HEARTS = ['#FF9FC1', '#FFB4D0', '#F68CB4', '#FFC3DA'];
 const LAVENDER_HEARTS = ['#D8C2FA', '#CBB2F6', '#E4D4FC'];
 const PETAL_COLORS = ['#FFB8D2', '#FFCCDF', '#FFA6C7', '#F9C6DC'];
 const STAR_COLORS = ['#FFE19C', '#FFD4E6', '#E5D2FC'];
+const MAX_BURSTS = 48;
 
 function drawHeart(ctx: CanvasRenderingContext2D, s: number) {
   const r = s * 0.55;
@@ -97,30 +94,36 @@ function drawFivePointStar(ctx: CanvasRenderingContext2D, r: number) {
 
 function drawTinyFlower(ctx: CanvasRenderingContext2D, r: number, petalColor: string) {
   ctx.fillStyle = petalColor;
+  ctx.beginPath();
   for (let i = 0; i < 5; i++) {
     const angle = (Math.PI * 2 * i) / 5;
-    ctx.beginPath();
-    ctx.arc(Math.cos(angle) * r * 0.56, Math.sin(angle) * r * 0.56, r * 0.42, 0, Math.PI * 2);
-    ctx.fill();
+    const px = Math.cos(angle) * r * 0.56;
+    const py = Math.sin(angle) * r * 0.56;
+    ctx.moveTo(px + r * 0.42, py);
+    ctx.arc(px, py, r * 0.42, 0, Math.PI * 2);
   }
+  ctx.fill();
+
   ctx.fillStyle = '#FFE099';
   ctx.beginPath();
   ctx.arc(0, 0, r * 0.34, 0, Math.PI * 2);
   ctx.fill();
 }
 
+// Fast flat pastel bubble with white glint (no per-frame createRadialGradient allocation)
 function drawBubble(ctx: CanvasRenderingContext2D, r: number) {
-  const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
-  grad.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
-  grad.addColorStop(0.55, 'rgba(255, 206, 226, 0.32)');
-  grad.addColorStop(1, 'rgba(246, 168, 200, 0.52)');
-  ctx.fillStyle = grad;
+  ctx.fillStyle = 'rgba(255, 212, 230, 0.36)';
   ctx.beginPath();
   ctx.arc(0, 0, r, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
   ctx.lineWidth = 0.9;
   ctx.stroke();
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+  ctx.beginPath();
+  ctx.arc(-r * 0.32, -r * 0.32, Math.max(1.2, r * 0.24), 0, Math.PI * 2);
+  ctx.fill();
 }
 
 function drawPetal(ctx: CanvasRenderingContext2D, s: number, wobblePhase: number) {
@@ -164,8 +167,11 @@ function renderParticleShape(
       ctx.fill();
       break;
     case 'star':
-      ctx.shadowBlur = 8;
-      ctx.shadowColor = 'rgba(255, 214, 152, 0.65)';
+      // Lightweight soft halo instead of expensive mobile ctx.shadowBlur
+      ctx.fillStyle = 'rgba(255, 224, 166, 0.28)';
+      ctx.beginPath();
+      ctx.arc(0, 0, size * 0.95, 0, Math.PI * 2);
+      ctx.fill();
       ctx.fillStyle = color;
       drawFivePointStar(ctx, size * 0.68);
       ctx.fill();
@@ -181,22 +187,20 @@ function renderParticleShape(
   }
 }
 
-export const PastelParticlesCanvas = forwardRef<PastelParticlesHandle, PastelParticlesCanvasProps>(
-  function PastelParticlesCanvas({ parallax }, ref) {
+export const PastelParticlesCanvas = forwardRef<PastelParticlesHandle>(
+  function PastelParticlesCanvas(_props, ref) {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const ambientRef = useRef<AmbientParticle[]>([]);
     const burstsRef = useRef<BurstParticle[]>([]);
-    const parallaxRef = useRef(parallax);
     const reducedRef = useRef(false);
-
-    parallaxRef.current = parallax;
 
     useImperativeHandle(ref, () => ({
       emitButtonBurst(x: number, y: number) {
-        const count = reducedRef.current ? 5 : 16;
+        const isSmall = window.innerWidth < 640;
+        const count = reducedRef.current ? 4 : isSmall ? 10 : 14;
         for (let i = 0; i < count; i++) {
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
-          const speed = 1.1 + Math.random() * 2.5;
+          const speed = 1.1 + Math.random() * 2.4;
           const roll = Math.random();
           const kind: ParticleKind =
             roll < 0.45
@@ -216,14 +220,14 @@ export const PastelParticlesCanvas = forwardRef<PastelParticlesHandle, PastelPar
                   : PINK_HEARTS[Math.floor(Math.random() * PINK_HEARTS.length)];
 
           burstsRef.current.push({
-            x: x + (Math.random() - 0.5) * 28,
+            x: x + (Math.random() - 0.5) * 26,
             y: y + (Math.random() - 0.5) * 14,
             vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 1.15,
-            size: 6.5 + Math.random() * 5.5,
+            vy: Math.sin(angle) * speed - 1.1,
+            size: 6.5 + Math.random() * 5,
             maxAlpha: 0.9,
             life: 0,
-            maxLife: 48 + Math.random() * 26,
+            maxLife: 44 + Math.random() * 22,
             rotation: (Math.random() - 0.5) * 0.5,
             vRot: (Math.random() - 0.5) * 0.04,
             wobblePhase: Math.random() * Math.PI * 2,
@@ -234,21 +238,25 @@ export const PastelParticlesCanvas = forwardRef<PastelParticlesHandle, PastelPar
             color,
           });
         }
+        if (burstsRef.current.length > MAX_BURSTS) {
+          burstsRef.current.splice(0, burstsRef.current.length - MAX_BURSTS);
+        }
       },
 
       emitEnvelopeHearts(x: number, y: number) {
-        const count = reducedRef.current ? 4 : 12;
+        const isSmall = window.innerWidth < 640;
+        const count = reducedRef.current ? 4 : isSmall ? 8 : 11;
         for (let i = 0; i < count; i++) {
           const isLavender = i % 3 === 0;
           burstsRef.current.push({
-            x: x + (Math.random() - 0.5) * 44,
+            x: x + (Math.random() - 0.5) * 42,
             y: y + (Math.random() - 0.5) * 12,
-            vx: (Math.random() - 0.5) * 0.85,
-            vy: -(0.75 + Math.random() * 1.15),
-            size: 7 + Math.random() * 6,
+            vx: (Math.random() - 0.5) * 0.8,
+            vy: -(0.75 + Math.random() * 1.1),
+            size: 7 + Math.random() * 5.5,
             maxAlpha: 0.85,
-            life: -i * 4, // gently staggered emergence
-            maxLife: 92 + Math.random() * 44,
+            life: -i * 4,
+            maxLife: 88 + Math.random() * 38,
             rotation: (Math.random() - 0.5) * 0.35,
             vRot: (Math.random() - 0.5) * 0.015,
             wobblePhase: Math.random() * Math.PI * 2,
@@ -263,11 +271,23 @@ export const PastelParticlesCanvas = forwardRef<PastelParticlesHandle, PastelPar
                 : PINK_HEARTS[Math.floor(Math.random() * PINK_HEARTS.length)],
           });
         }
+        if (burstsRef.current.length > MAX_BURSTS) {
+          burstsRef.current.splice(0, burstsRef.current.length - MAX_BURSTS);
+        }
       },
 
       emitFinalShower(intense = false) {
         const w = window.innerWidth;
-        const count = reducedRef.current ? 10 : intense ? 42 : 26;
+        const isSmall = w < 640;
+        const count = reducedRef.current
+          ? 8
+          : isSmall
+            ? intense
+              ? 22
+              : 14
+            : intense
+              ? 34
+              : 22;
         for (let i = 0; i < count; i++) {
           const roll = Math.random();
           const kind: ParticleKind =
@@ -295,13 +315,13 @@ export const PastelParticlesCanvas = forwardRef<PastelParticlesHandle, PastelPar
 
           burstsRef.current.push({
             x: Math.random() * w,
-            y: -18 - Math.random() * 160,
-            vx: (Math.random() - 0.5) * 0.8,
-            vy: 0.65 + Math.random() * 1.05,
-            size: 7.5 + Math.random() * 6.5,
+            y: -18 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 0.75,
+            vy: 0.7 + Math.random() * 1.0,
+            size: 7.5 + Math.random() * 6,
             maxAlpha: 0.85,
             life: 0,
-            maxLife: 240 + Math.random() * 120,
+            maxLife: 210 + Math.random() * 90,
             rotation: Math.random() * Math.PI * 2,
             vRot: (Math.random() - 0.5) * 0.025,
             wobblePhase: Math.random() * Math.PI * 2,
@@ -311,6 +331,9 @@ export const PastelParticlesCanvas = forwardRef<PastelParticlesHandle, PastelPar
             kind,
             color,
           });
+        }
+        if (burstsRef.current.length > MAX_BURSTS) {
+          burstsRef.current.splice(0, burstsRef.current.length - MAX_BURSTS);
         }
       },
     }));
@@ -325,11 +348,29 @@ export const PastelParticlesCanvas = forwardRef<PastelParticlesHandle, PastelPar
 
       const canvas = canvasRef.current;
       if (!canvas) return;
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d', { alpha: true });
       if (!ctx) return;
 
       let width = window.innerWidth;
       let height = window.innerHeight;
+
+      // Mutable parallax state (zero React re-renders!)
+      let targetX = 0;
+      let targetY = 0;
+      let curX = 0;
+      let curY = 0;
+
+      const handlePointerMove = (e: PointerEvent) => {
+        if (e.pointerType !== 'mouse') return;
+        targetX = Math.max(-1, Math.min(1, (e.clientX / width) * 2 - 1));
+        targetY = Math.max(-1, Math.min(1, (e.clientY / height) * 2 - 1));
+      };
+
+      const handleOrientation = (e: DeviceOrientationEvent) => {
+        if (typeof e.gamma !== 'number' || typeof e.beta !== 'number') return;
+        targetX = Math.max(-1, Math.min(1, e.gamma / 36));
+        targetY = Math.max(-1, Math.min(1, (e.beta - 45) / 40));
+      };
 
       const createAmbientParticle = (w: number, h: number): AmbientParticle => {
         const kinds: ParticleKind[] = [
@@ -345,16 +386,15 @@ export const PastelParticlesCanvas = forwardRef<PastelParticlesHandle, PastelPar
         ];
         const kind = kinds[Math.floor(Math.random() * kinds.length)];
 
-        // Some drift gently upward, petals drift softly downward, others glide sideways
-        let vx = (Math.random() - 0.5) * 0.34;
-        let vy = -(0.18 + Math.random() * 0.34);
+        let vx = (Math.random() - 0.5) * 0.32;
+        let vy = -(0.18 + Math.random() * 0.32);
 
         if (kind === 'petal') {
-          vy = 0.24 + Math.random() * 0.34;
-          vx = (Math.random() - 0.5) * 0.42;
+          vy = 0.22 + Math.random() * 0.32;
+          vx = (Math.random() - 0.5) * 0.4;
         } else if (kind === 'star' || kind === 'sparkle') {
-          vx = (Math.random() < 0.5 ? -1 : 1) * (0.12 + Math.random() * 0.24);
-          vy = (Math.random() - 0.5) * 0.16;
+          vx = (Math.random() < 0.5 ? -1 : 1) * (0.12 + Math.random() * 0.22);
+          vy = (Math.random() - 0.5) * 0.14;
         }
 
         const color =
@@ -375,47 +415,67 @@ export const PastelParticlesCanvas = forwardRef<PastelParticlesHandle, PastelPar
           y: Math.random() * h,
           vx,
           vy,
-          size: kind === 'bubble' ? 5.5 + Math.random() * 7 : 5.5 + Math.random() * 6.5,
-          alpha: 0.26 + Math.random() * 0.38,
+          size: kind === 'bubble' ? 5.5 + Math.random() * 6.5 : 5.5 + Math.random() * 6,
+          alpha: 0.28 + Math.random() * 0.36,
           rotation: Math.random() * Math.PI * 2,
           vRot: (Math.random() - 0.5) * 0.012,
           wobblePhase: Math.random() * Math.PI * 2,
-          wobbleSpeed: 0.014 + Math.random() * 0.018,
-          wobbleAmp: 0.18 + Math.random() * 0.32,
-          depth: 0.4 + Math.random() * 0.85,
+          wobbleSpeed: 0.014 + Math.random() * 0.016,
+          wobbleAmp: 0.16 + Math.random() * 0.28,
+          depth: 0.4 + Math.random() * 0.8,
           kind,
           color,
         };
       };
 
-      const resize = () => {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const resize = (force = false) => {
+        const nextW = window.innerWidth;
+        const nextH = window.innerHeight;
+        // Ignore tiny mobile browser address-bar height jiggles during scrolling
+        if (!force && Math.abs(nextW - width) < 2 && Math.abs(nextH - height) < 120) {
+          return;
+        }
+        width = nextW;
+        height = nextH;
+
+        const isSmall = width < 640;
+        // Cap DPR to 1 on phones to cut mobile GPU fill-rate by 75%
+        const dpr = isSmall ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
         canvas.style.width = `${width}px`;
         canvas.style.height = `${height}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Mobile-optimized ambient particle count (gentle, lush, never noisy)
-        const isSmall = width < 640;
-        const count = reducedRef.current ? 14 : isSmall ? 34 : 52;
+        const count = reducedRef.current ? 10 : isSmall ? 18 : 36;
         ambientRef.current = Array.from({ length: count }, () =>
           createAmbientParticle(width, height)
         );
       };
 
-      resize();
-      window.addEventListener('resize', resize);
+      resize(true);
+      const onResize = () => resize(false);
+      window.addEventListener('resize', onResize, { passive: true });
+      window.addEventListener('pointermove', handlePointerMove, { passive: true });
+      window.addEventListener('deviceorientation', handleOrientation, { passive: true });
 
       let frameId = 0;
+      let isPaused = document.hidden;
 
       const render = () => {
+        if (isPaused) {
+          frameId = 0;
+          return;
+        }
+
         ctx.clearRect(0, 0, width, height);
 
-        const px = reducedRef.current ? 0 : parallaxRef.current.x;
-        const py = reducedRef.current ? 0 : parallaxRef.current.y;
+        if (!reducedRef.current) {
+          curX += (targetX - curX) * 0.06;
+          curY += (targetY - curY) * 0.06;
+        }
+        const px = reducedRef.current ? 0 : curX;
+        const py = reducedRef.current ? 0 : curY;
 
         // 1. Ambient drifting love particles behind cards
         const ambient = ambientRef.current;
@@ -441,7 +501,7 @@ export const PastelParticlesCanvas = forwardRef<PastelParticlesHandle, PastelPar
 
           ctx.save();
           ctx.globalAlpha = p.alpha * twinkle;
-          ctx.translate(p.x + px * 18 * p.depth, p.y + py * 14 * p.depth);
+          ctx.translate(p.x + px * 16 * p.depth, p.y + py * 12 * p.depth);
           ctx.rotate(p.rotation);
           renderParticleShape(ctx, p.kind, p.size, p.color, p.wobblePhase);
           ctx.restore();
@@ -452,7 +512,7 @@ export const PastelParticlesCanvas = forwardRef<PastelParticlesHandle, PastelPar
         for (let i = bursts.length - 1; i >= 0; i--) {
           const b = bursts[i];
           b.life++;
-          if (b.life < 0) continue; // Staggered wait
+          if (b.life < 0) continue;
           if (b.life >= b.maxLife || b.y > height + 50 || b.y < -220) {
             bursts.splice(i, 1);
             continue;
@@ -481,11 +541,24 @@ export const PastelParticlesCanvas = forwardRef<PastelParticlesHandle, PastelPar
         frameId = window.requestAnimationFrame(render);
       };
 
-      frameId = window.requestAnimationFrame(render);
+      const handleVisibilityChange = () => {
+        isPaused = document.hidden;
+        if (!isPaused && frameId === 0) {
+          frameId = window.requestAnimationFrame(render);
+        }
+      };
+
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+      if (!isPaused) {
+        frameId = window.requestAnimationFrame(render);
+      }
 
       return () => {
-        window.cancelAnimationFrame(frameId);
-        window.removeEventListener('resize', resize);
+        if (frameId) window.cancelAnimationFrame(frameId);
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+        window.removeEventListener('resize', onResize);
+        window.removeEventListener('pointermove', handlePointerMove);
+        window.removeEventListener('deviceorientation', handleOrientation);
         mq?.removeEventListener('change', onMotionChange);
       };
     }, []);

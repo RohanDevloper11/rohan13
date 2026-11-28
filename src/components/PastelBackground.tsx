@@ -3,21 +3,39 @@ export function PastelBackground() {
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#FFF8F3]"
+      style={{ contain: 'strict' }}
     >
       {/* Warm cream-to-soft-blush ambient base wash */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 18% 12%, rgba(255, 214, 230, 0.52) 0%, transparent 45%), radial-gradient(circle at 86% 20%, rgba(232, 218, 255, 0.5) 0%, transparent 46%), radial-gradient(circle at 78% 88%, rgba(255, 222, 234, 0.48) 0%, transparent 48%), radial-gradient(circle at 14% 84%, rgba(255, 234, 220, 0.55) 0%, transparent 46%)',
+            'radial-gradient(circle at 18% 12%, rgba(255, 214, 230, 0.56) 0%, transparent 48%), radial-gradient(circle at 86% 20%, rgba(232, 218, 255, 0.54) 0%, transparent 48%), radial-gradient(circle at 78% 88%, rgba(255, 222, 234, 0.5) 0%, transparent 50%), radial-gradient(circle at 14% 84%, rgba(255, 234, 220, 0.56) 0%, transparent 48%)',
         }}
       />
 
-      {/* Softly blurred floating pastel shapes */}
-      <div className="animate-blob-drift absolute -top-16 -left-16 h-72 w-72 rounded-full bg-[#FFD7E6]/55 blur-3xl sm:h-96 sm:w-96" />
-      <div className="animate-blob-drift-alt absolute top-[18%] -right-20 h-72 w-72 rounded-full bg-[#E8DCFF]/55 blur-3xl sm:h-96 sm:w-96" />
-      <div className="animate-blob-drift absolute -bottom-24 left-[18%] h-80 w-80 rounded-full bg-[#FFE2EC]/50 blur-3xl sm:h-[420px] sm:w-[420px]" />
-      <div className="animate-blob-drift-alt absolute right-[12%] bottom-[8%] h-60 w-60 rounded-full bg-[#F1E6FF]/45 blur-3xl" />
+      {/* Soft dreamy pastel clouds rendered via pure radial gradients (zero expensive GPU blur-3xl) */}
+      <div
+        className="animate-blob-drift absolute -top-24 -left-24 h-80 w-80 rounded-full sm:h-[420px] sm:w-[420px]"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(255, 210, 228, 0.55) 0%, rgba(255, 210, 228, 0.22) 45%, transparent 72%)',
+        }}
+      />
+      <div
+        className="animate-blob-drift-alt absolute top-[14%] -right-24 h-80 w-80 rounded-full sm:h-[420px] sm:w-[420px]"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(230, 216, 255, 0.52) 0%, rgba(230, 216, 255, 0.2) 45%, transparent 72%)',
+        }}
+      />
+      <div
+        className="animate-blob-drift absolute -bottom-28 left-[14%] h-80 w-80 rounded-full sm:h-[440px] sm:w-[440px]"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(255, 220, 234, 0.5) 0%, rgba(255, 220, 234, 0.18) 45%, transparent 72%)',
+        }}
+      />
 
       {/* Subtle floating tiny hearts in outer atmosphere */}
       <svg

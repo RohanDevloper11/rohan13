@@ -38,10 +38,10 @@ export function PeachShySticker({ mode, isExcited = false }: PeachShyStickerProp
 
   return (
     <div className="relative flex h-full w-full items-center justify-center py-2">
-      {/* Soft pulsing pastel pink glow behind the sticker */}
+      {/* Soft pulsing pastel pink glow behind the sticker (pure radial gradient for 60fps mobile) */}
       <div
         aria-hidden="true"
-        className="animate-bunny-glow pointer-events-none absolute h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.85)_0%,rgba(255,178,210,0.52)_52%,transparent_76%)] blur-xl"
+        className="animate-bunny-glow pointer-events-none absolute h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.85)_0%,rgba(255,178,210,0.48)_46%,transparent_72%)]"
       />
 
       {/* Tiny floating pastel hearts flanking the sticker */}
@@ -170,7 +170,7 @@ export function PeachShySticker({ mode, isExcited = false }: PeachShyStickerProp
               : { scale: 1 }
         }
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className={`relative z-10 w-auto rounded-2xl object-contain drop-shadow-[0_10px_20px_rgba(214,136,166,0.22)] ${
+        className={`relative z-10 w-auto rounded-2xl object-contain ${
           mode === 'sorry'
             ? 'h-[168px] max-w-[184px] sm:h-[184px] sm:max-w-[200px]'
             : 'h-[186px] max-w-[200px] sm:h-[208px] sm:max-w-[224px]'

@@ -186,11 +186,8 @@ export function Page2Sorry({ onNext, particlesRef }: Page2SorryProps) {
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: [0, -3, 0] }}
-            transition={{
-              opacity: { duration: 0.55, delay: 0.2 },
-              y: { duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.6 },
-            }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="pastel-letter-inner relative z-20 rounded-[26px] px-5 py-6 text-left sm:px-7 sm:py-7"
           >
             <div className="font-rounded space-y-4 text-[15.5px] leading-[1.72] font-medium text-[#644551] sm:text-[16px]">
@@ -202,7 +199,7 @@ export function Page2Sorry({ onNext, particlesRef }: Page2SorryProps) {
                 const paragraphClass = isOpening
                   ? 'font-handwritten text-[29px] leading-snug font-bold text-[#C85C84] sm:text-[31px]'
                   : isLove
-                    ? 'font-handwritten pt-1 text-[30px] leading-snug font-bold text-[#CC5784] drop-shadow-[0_2px_10px_rgba(244,148,184,0.22)] sm:text-[32px]'
+                    ? 'font-handwritten pt-1 text-[30px] leading-snug font-bold text-[#CC5784] sm:text-[32px]'
                     : isClosing
                       ? 'font-handwritten pt-1 text-[28px] leading-snug font-bold text-[#C85C84] sm:text-[30px]'
                       : '';
